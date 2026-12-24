@@ -1,6 +1,6 @@
 texts: 5,000
 labelled spans: 4,292
-detections: 3,902
+detections: 3,905
 CREDIT_CARD, labelled: 213
 CREDIT_CARD, recall, exact: 0.71
 CREDIT_CARD, recall, overlap: 0.71
@@ -26,8 +26,8 @@ PERSON, recall, exact: 0.00
 PERSON, recall, overlap: 0.00
 PERSON, covered, any label: 0.00
 PHONE_NUMBER, labelled: 439
-PHONE_NUMBER, recall, exact: 0.78
-PHONE_NUMBER, recall, overlap: 0.79
+PHONE_NUMBER, recall, exact: 0.79
+PHONE_NUMBER, recall, overlap: 0.80
 PHONE_NUMBER, covered, any label: 0.91
 CREDIT_CARD, detections: 151
 CREDIT_CARD, precision, exact: 1.00
@@ -39,7 +39,7 @@ IBAN_CODE, detections: 236
 IBAN_CODE, precision, exact: 1.00
 MEDICAL_LICENSE, detections: 18
 MEDICAL_LICENSE, precision, exact: 0.00
-PHONE_NUMBER, detections: 384
+PHONE_NUMBER, detections: 387
 PHONE_NUMBER, precision, exact: 0.89
 UK_NHS, detections: 8
 UK_NHS, precision, exact: 0.00

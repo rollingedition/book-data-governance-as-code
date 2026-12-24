@@ -18,7 +18,7 @@ MEDICAL_LICENSE, detections: 18
 MEDICAL_LICENSE, lowest score: 1.00
 MEDICAL_LICENSE, highest score: 1.00
 MEDICAL_LICENSE, at or above 0.5: 18
-PHONE_NUMBER, detections: 384
+PHONE_NUMBER, detections: 387
 PHONE_NUMBER, lowest score: 0.40
 PHONE_NUMBER, highest score: 0.40
 PHONE_NUMBER, at or above 0.5: 0

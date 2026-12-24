@@ -7,7 +7,7 @@ first names that are words, caught: 0
 instructors named in reviews, labelled: 798
 instructors named in reviews, caught: 0
 phones typed as digits only, labelled: 257
-phones typed as digits only, caught: 220
+phones typed as digits only, caught: 222
 hard cases of a name, caught: 0
 invoice numbers, in the tickets: 224
 invoice numbers, flagged as personal data: 31
@@ -21,5 +21,5 @@ CREDIT_CARD, missed, 12 digits: 22
 CREDIT_CARD, missed, 16 digits starting with 2: 10
 CREDIT_CARD, missed, 15 digits starting with 2: 7
 IBAN_CODE, missed: 0
-phone numbers missed: 65
-of them, invalid in the learner's country: 63
+phone numbers missed: 63
+of them, invalid in the learner's country: 62

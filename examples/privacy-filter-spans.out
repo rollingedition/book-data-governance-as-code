@@ -1,5 +1,5 @@
 model: openai/privacy-filter decoded with viterbi
-patterns, detections: 1,539
+patterns, detections: 1,542
 patterns, CREDIT_CARD, recall, exact: 0.71
 patterns, CREDIT_CARD, recall, overlap: 0.71
 patterns, DATE_TIME, recall, exact: 1.00
@@ -13,9 +13,9 @@ patterns, LOCATION, recall, overlap: 0.00
 patterns, PERSON, recall, exact: 0.00
 patterns, PERSON, recall, overlap: 0.00
 patterns, PHONE_NUMBER, recall, exact: 0.84
-patterns, PHONE_NUMBER, recall, overlap: 0.85
+patterns, PHONE_NUMBER, recall, overlap: 0.86
 patterns, precision, exact: 0.97
-patterns, texts with every labelled span masked: 405 of 2,586
+patterns, texts with every labelled span masked: 406 of 2,586
 model, detections: 4,424
 model, CREDIT_CARD, recall, exact: 0.69
 model, CREDIT_CARD, recall, overlap: 0.69
@@ -33,7 +33,7 @@ model, PHONE_NUMBER, recall, exact: 0.94
 model, PHONE_NUMBER, recall, overlap: 0.94
 model, precision, exact: 0.84
 model, texts with every labelled span masked: 2,095 of 2,586
-both, detections: 5,963
+both, detections: 5,966
 both, CREDIT_CARD, recall, exact: 0.92
 both, CREDIT_CARD, recall, overlap: 0.92
 both, DATE_TIME, recall, exact: 1.00
@@ -48,7 +48,7 @@ both, PERSON, recall, exact: 0.84
 both, PERSON, recall, overlap: 0.84
 both, PHONE_NUMBER, recall, exact: 0.99
 both, PHONE_NUMBER, recall, overlap: 0.99
-both, precision, exact: 0.88
+both, precision, exact: 0.87
 both, texts with every labelled span masked: 2,120 of 2,586
 model, account_number, detections: 746
 model, account_number, precision, exact: 0.51
