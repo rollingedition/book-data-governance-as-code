@@ -28,6 +28,9 @@ definition = "A schema change on the platform is a migration, an `alter table` s
 section = "fail-the-pull-request"
 example = "unclassified-column-fails"
 
+[concepts.relations]
+part-of = ["data-governance/scratch-platform"]
+
 [[concepts]]
 id = "coverage-check"
 term = "coverage check"
@@ -35,6 +38,10 @@ context = "data-governance"
 definition = "The coverage check is the catalog check, `lib.metadata.problems` with `lib.metadata.dropped`, run on the branch's platform, and for each column nobody classified it adds what a rule on column names suggests, from the rules chapter 3 writes, and it flags a column classified less strictly than its name suggests."
 section = "fail-the-pull-request"
 example = "unclassified-column-fails"
+
+[concepts.relations]
+broader = ["gate"]
+computed-from = ["metadata", "scratch-platform"]
 
 [[concepts]]
 id = "platform-team"
@@ -52,6 +59,9 @@ definition = "Beyond the schema, a catalog's metadata is what you know about eac
 section = "keep-metadata-in-a-reviewed-file"
 example = "metadata-model"
 
+[concepts.relations]
+prerequisite-of = ["deploy"]
+
 [[concepts]]
 id = "owner"
 term = "owner"
@@ -62,6 +72,7 @@ example = "metadata-model"
 
 [concepts.relations]
 part-of = ["metadata"]
+prerequisite-of = ["platform-team", "owner-rule"]
 
 [[concepts]]
 id = "domain"
@@ -73,6 +84,7 @@ example = "metadata-model"
 
 [concepts.relations]
 part-of = ["metadata"]
+prerequisite-of = ["domain-rule"]
 
 [[concepts]]
 id = "classification"
@@ -98,6 +110,7 @@ applies_to = ["pyiceberg"]
 
 [concepts.relations]
 same-as = ["https://rollingedition.com/concepts/data-engineering/field-id"]
+prerequisite-of = ["catalog-label"]
 
 [[concepts]]
 id = "doc"
@@ -107,6 +120,10 @@ definition = "each column can carry a `doc`, an optional comment that travels wi
 section = "write-descriptions-into-the-schema"
 example = "apply-metadata"
 applies_to = ["pyiceberg"]
+
+[concepts.relations]
+part-of = ["data-governance/catalog"]
+contrasts-with = ["data-governance/classification"]
 
 [[concepts]]
 id = "table-property"
@@ -128,6 +145,8 @@ section = "write-descriptions-into-the-schema"
 
 [concepts.relations]
 contrasts-with = ["table-property"]
+broader = ["data-governance/metadata"]
+part-of = ["https://rollingedition.com/concepts/data-engineering/rest-catalog"]
 
 [[concepts]]
 id = "pseudonymous-identifier"
@@ -146,6 +165,7 @@ section = "draft-descriptions-with-a-local-model"
 
 [concepts.relations]
 same-as = ["https://rollingedition.com/concepts/large-language-models/greedy-decoding"]
+contrasts-with = ["https://rollingedition.com/concepts/large-language-models/sampling"]
 
 [[concepts]]
 id = "model-draft"
@@ -162,6 +182,9 @@ term = "recording manifest"
 context = "data-governance"
 definition = "The recording's manifest names the model, its revision, a hash of the prompts and settings, and the date, so anyone can record again and compare."
 section = "draft-descriptions-with-a-local-model"
+
+[concepts.relations]
+part-of = ["https://rollingedition.com/concepts/artificial-intelligence/recording"]
 
 [[concepts]]
 id = "truth"
@@ -277,6 +300,9 @@ definition = "Lineage is where each table's and each column's data came from, an
 section = "lineage-from-pipelines"
 wikidata = "Q1172162"
 
+[concepts.relations]
+contrasts-with = ["data-governance/catalog"]
+
 [[concepts]]
 id = "job"
 term = "job"
@@ -297,6 +323,7 @@ example = "pipeline-run-events"
 
 [concepts.relations]
 part-of = ["job"]
+prerequisite-of = ["run-event", "data-governance/provenance"]
 
 [[concepts]]
 id = "dataset"
@@ -306,6 +333,9 @@ context = "data-pipelines"
 definition = "A dataset is any discrete body of data, such as a table or file, named by a namespace and a name that together identify it."
 section = "send-run-events"
 example = "pipeline-run-events"
+
+[concepts.relations]
+prerequisite-of = ["job"]
 
 [[concepts]]
 id = "run-event"
@@ -325,6 +355,9 @@ definition = "A facet is OpenLineage's name for a block of metadata attached to 
 section = "send-run-events"
 example = "pipeline-run-events"
 
+[concepts.relations]
+part-of = ["run-event"]
+
 [[concepts]]
 id = "column-lineage"
 term = "column lineage"
@@ -335,6 +368,7 @@ example = "sqlglot-misses-row-inputs"
 
 [concepts.relations]
 contrasts-with = ["run-event"]
+broader = ["lineage"]
 
 [[concepts]]
 id = "column-lineage-facet"
@@ -386,6 +420,9 @@ context = "data-pipelines"
 definition = "OpenLineage's `masking` flag says only that a value was obfuscated, such as by a hash"
 section = "classifications-from-lineage"
 
+[concepts.relations]
+part-of = ["column-lineage-facet"]
+
 [[concepts]]
 id = "lineage-graph"
 term = "lineage graph"
@@ -395,7 +432,7 @@ section = "impact-of-a-column-change"
 example = "column-impact"
 
 [concepts.relations]
-computed-from = ["column-lineage"]
+computed-from = ["column-lineage", "run-event"]
 
 [[concepts]]
 id = "impact-analysis"
@@ -416,6 +453,9 @@ context = "data-governance"
 definition = "A policy is code that answers whether a request may go ahead, and on what terms."
 section = "access-policies-as-code"
 
+[concepts.relations]
+prerequisite-of = ["policy-test", "policy-validation"]
+
 [[concepts]]
 id = "decision"
 term = "decision"
@@ -423,6 +463,11 @@ aliases = ["decisions"]
 context = "data-governance"
 definition = "A decision is a policy's answer."
 section = "access-policies-as-code"
+
+[concepts.relations]
+computed-from = ["policy", "policy-input", "data-document"]
+prerequisite-of = ["enforcement-layer"]
+part-of = ["decision-record"]
 
 [[concepts]]
 id = "principal"
@@ -432,6 +477,9 @@ context = "data-governance"
 definition = "The principal is who asks"
 section = "access-policies-as-code"
 agrees = [{ book = "business-intelligence-with-agents", definition = "the principal, meaning whoever your sign-in system says is asking" }]
+
+[concepts.relations]
+prerequisite-of = ["role"]
 
 [[concepts]]
 id = "role"
@@ -443,6 +491,7 @@ section = "access-policies-as-code"
 
 [concepts.relations]
 broader = ["attribute"]
+prerequisite-of = ["role-based-access-control"]
 
 [[concepts]]
 id = "attribute"
@@ -451,6 +500,9 @@ aliases = ["attributes"]
 context = "data-governance"
 definition = "an attribute is any other fact a rule reads, about the principal, the data or the request"
 section = "access-policies-as-code"
+
+[concepts.relations]
+prerequisite-of = ["attribute-based-access-control"]
 
 [[concepts]]
 id = "row-filter"
@@ -464,6 +516,8 @@ agrees = [{ book = "business-intelligence-with-agents", definition = "A row filt
 
 [concepts.relations]
 part-of = ["decision-document"]
+computed-from = ["attribute"]
+prerequisite-of = ["security-barrier"]
 
 [[concepts]]
 id = "column-mask"
@@ -506,6 +560,7 @@ example = "generated-policy-data"
 
 [concepts.relations]
 contrasts-with = ["policy-input"]
+computed-from = ["metadata"]
 
 [[concepts]]
 id = "undefined"
@@ -514,6 +569,9 @@ context = "data-governance"
 definition = "A rule whose body never evaluates to true has no value, which Rego calls undefined"
 section = "deny-by-default-then-allow-by-role"
 example = "regopy-silent-differences"
+
+[concepts.relations]
+prerequisite-of = ["deny-by-default"]
 
 [[concepts]]
 id = "fail-safe-defaults"
@@ -534,6 +592,7 @@ agrees = [{ book = "business-intelligence-with-agents", definition = "Deny by de
 
 [concepts.relations]
 broader = ["fail-safe-defaults"]
+part-of = ["policy"]
 
 [[concepts]]
 id = "role-based-access-control"
@@ -544,6 +603,9 @@ definition = "Role-based access control, first formalized by Ferraiolo and Kuhn 
 section = "deny-by-default-then-allow-by-role"
 example = "allow-by-role"
 wikidata = "Q1702839"
+
+[concepts.relations]
+contrasts-with = ["attribute-based-access-control"]
 
 [[concepts]]
 id = "attribute-based-access-control"
@@ -604,6 +666,9 @@ context = "data-governance"
 definition = "A decision table is one row per request, saying who reads which table and what they must get back, in the terms of their job."
 section = "check-who-sees-what"
 example = "who-sees-what"
+
+[concepts.relations]
+contrasts-with = ["policy-test"]
 
 [[concepts]]
 id = "cedar-schema"
@@ -692,6 +757,7 @@ example = "table-rewrite"
 
 [concepts.relations]
 part-of = ["enforcement-layer"]
+computed-from = ["decision-document"]
 
 [[concepts]]
 id = "redact"
@@ -725,7 +791,8 @@ section = "write-masks-as-sql"
 example = "pseudonym-key"
 
 [concepts.relations]
-broader = ["column-mask"]
+broader = ["column-mask", "pseudonymization"]
+contrasts-with = ["data-engineering/hmac"]
 
 [[concepts]]
 id = "redact-contacts"
@@ -744,6 +811,9 @@ term = "semi-join"
 definition = "a semi-join, a test that the review's `learner_id` is among the learners who consented"
 section = "build-row-filters-from-data"
 example = "row-filters-from-data"
+
+[concepts.relations]
+broader = ["data-governance/row-filter"]
 
 [[concepts]]
 id = "security-barrier"
@@ -797,6 +867,10 @@ definition = "Consent is a person's agreement to one use of their data, such as 
 section = "retention-consent-erasure"
 example = "consent-withdrawal"
 
+[concepts.relations]
+broader = ["attribute"]
+contrasts-with = ["erasure", "retention"]
+
 [[concepts]]
 id = "erasure"
 term = "erasure"
@@ -804,6 +878,9 @@ context = "data-governance"
 definition = "Erasure is removing a person's data on request."
 section = "retention-consent-erasure"
 example = "erase-learner"
+
+[concepts.relations]
+prerequisite-of = ["erasure-register"]
 
 [[concepts]]
 id = "retention-rule"
@@ -857,6 +934,8 @@ section = "delete-expired-rows"
 
 [concepts.relations]
 contrasts-with = ["equality-delete"]
+part-of = ["merge-on-read"]
+broader = ["https://rollingedition.com/concepts/data-engineering/delete-file"]
 
 [[concepts]]
 id = "equality-delete"
@@ -868,6 +947,8 @@ section = "delete-expired-rows"
 
 [concepts.relations]
 contrasts-with = ["position-delete"]
+part-of = ["merge-on-read"]
+broader = ["https://rollingedition.com/concepts/data-engineering/delete-file"]
 
 [[concepts]]
 id = "crm"
@@ -899,6 +980,7 @@ applies_to = ["pyiceberg"]
 
 [concepts.relations]
 same-as = ["https://rollingedition.com/concepts/data-engineering/expiry"]
+part-of = ["data-governance/erasure"]
 
 [[concepts]]
 id = "unreferenced-file"
@@ -923,6 +1005,7 @@ example = "sweep-unreferenced-files"
 
 [concepts.relations]
 same-as = ["https://rollingedition.com/concepts/data-engineering/manifest"]
+prerequisite-of = ["metrics-mode", "data-governance/trace"]
 
 [[concepts]]
 id = "metrics-mode"
@@ -933,6 +1016,10 @@ definition = "Iceberg lets a table choose, per column, what its manifests keep, 
 section = "keep-values-out-of-manifests"
 example = "statistics-off-for-personal-columns"
 applies_to = ["pyiceberg"]
+
+[concepts.relations]
+broader = ["table-property"]
+computed-from = ["data-governance/classification"]
 
 [[concepts]]
 id = "trace"
@@ -953,6 +1040,9 @@ context = "data-governance"
 definition = "`lib.retention.scan` reads every file under the catalog's warehouse, each with its own format's reader, and looks for the learner's traces."
 section = "verify-the-erasure"
 example = "verify-erasure"
+
+[concepts.relations]
+part-of = ["erasure"]
 
 [[concepts]]
 id = "erasure-register"
@@ -1029,7 +1119,7 @@ section = "audit-and-evidence"
 example = "evidence-report"
 
 [concepts.relations]
-computed-from = ["audit-log", "policy"]
+computed-from = ["audit-log", "policy", "access-review", "cross-check", "hash-chain", "policy-test", "decision-table"]
 
 [[concepts]]
 id = "personal-data"
@@ -1038,6 +1128,9 @@ context = "data-governance"
 definition = "The GDPR defines personal data as \"any information relating to an identified or identifiable natural person\""
 section = "keep-values-out-of-the-record"
 wikidata = "Q63981718"
+
+[concepts.relations]
+prerequisite-of = ["truth", "recognizer", "storage-limitation"]
 
 [[concepts]]
 id = "normalized-query"
@@ -1049,6 +1142,9 @@ section = "keep-values-out-of-the-record"
 example = "query-shape-hard-cases"
 applies_to = ["sqlglot"]
 
+[concepts.relations]
+part-of = ["decision-record"]
+
 [[concepts]]
 id = "rewritten-digest"
 term = "rewritten digest"
@@ -1058,7 +1154,7 @@ section = "keep-values-out-of-the-record"
 example = "query-without-literals"
 
 [concepts.relations]
-computed-from = ["data-engineering/hmac"]
+computed-from = ["data-engineering/hmac", "table-rewrite"]
 part-of = ["decision-record"]
 
 [[concepts]]
@@ -1079,6 +1175,9 @@ context = "data-governance"
 definition = "A hash chain detects a change to a log that's still growing: every record carries a sequence number, `seq`, and the SHA-256 of the line before it, `prev_hash`, so changing a record breaks the link to the next one, and removing one leaves a gap."
 section = "chain-the-records"
 example = "chain-catches-edit"
+
+[concepts.relations]
+part-of = ["audit-log"]
 
 [[concepts]]
 id = "chain-head"
@@ -1116,7 +1215,7 @@ example = "query-log-cross-check"
 applies_to = ["duckdb"]
 
 [concepts.relations]
-computed-from = ["rewritten-digest"]
+computed-from = ["rewritten-digest", "engine-query-log"]
 
 [[concepts]]
 id = "pseudonym"
@@ -1146,6 +1245,8 @@ example = "keyed-pseudonyms"
 
 [concepts.relations]
 computed-from = ["hmac"]
+broader = ["pseudonym"]
+contrasts-with = ["pseudonymize"]
 
 [[concepts]]
 id = "deny-list"
@@ -1156,6 +1257,9 @@ definition = "a Presidio deny list of the names the platform knows: every word o
 section = "replace-personal-data"
 example = "corpus-personal-data-left"
 applies_to = ["presidio-analyzer"]
+
+[concepts.relations]
+contrasts-with = ["pii-model"]
 
 [[concepts]]
 id = "shingle"
@@ -1195,6 +1299,9 @@ aliases = ["near-duplicates"]
 definition = "A confirmed pair at 0.8 or more is a near-duplicate, unless it differs only in a name"
 section = "near-duplicates-with-minhash"
 example = "corpus-duplicates"
+
+[concepts.relations]
+computed-from = ["resemblance", "candidate-pair"]
 
 [[concepts]]
 id = "lsh"
@@ -1239,6 +1346,9 @@ formula = "(1/b)^(1/r)"
 section = "tune-lsh-then-confirm"
 example = "lsh-misses-near-duplicates"
 
+[concepts.relations]
+computed-from = ["lsh"]
+
 [[concepts]]
 id = "provenance"
 term = "provenance"
@@ -1256,6 +1366,9 @@ context = "data-governance"
 definition = "A dataset card tells whoever trains or audits a model what's in its data, where it came from and what was done to it."
 section = "generate-the-dataset-card"
 example = "corpus-dataset-card"
+
+[concepts.relations]
+computed-from = ["data-pipelines/run"]
 
 [[concepts]]
 id = "croissant"
@@ -1279,6 +1392,7 @@ example = "corpus-dataset-card"
 
 [concepts.relations]
 contrasts-with = ["prov-was-influenced-by"]
+part-of = ["dataset-card"]
 
 [[concepts]]
 id = "prov-was-influenced-by"
@@ -1290,6 +1404,7 @@ example = "corpus-dataset-card"
 
 [concepts.relations]
 contrasts-with = ["prov-was-derived-from"]
+part-of = ["dataset-card"]
 
 [[concepts]]
 id = "gate"
@@ -1302,6 +1417,7 @@ example = "governance-ci-report"
 
 [concepts.relations]
 same-as = ["https://rollingedition.com/concepts/llm-evaluation/gate"]
+prerequisite-of = ["finding-on-main"]
 
 [[concepts]]
 id = "breaking-change-checker"
@@ -1329,6 +1445,7 @@ example = "governance-ci-report"
 
 [concepts.relations]
 broader = ["catalog"]
+computed-from = ["data-engineering/checkout"]
 
 [[concepts]]
 id = "deploy"
@@ -1338,6 +1455,9 @@ definition = "the deploy, which writes the metadata into the catalog and sets ev
 section = "governance-in-ci"
 example = "governance-ci-report"
 
+[concepts.relations]
+prerequisite-of = ["scratch-platform"]
+
 [[concepts]]
 id = "finding-id"
 term = "finding ID"
@@ -1346,6 +1466,9 @@ context = "data-governance"
 definition = "A violation's subject and the rule's name make the finding's ID."
 section = "run-global-and-domain-rules"
 example = "global-and-domain-rules"
+
+[concepts.relations]
+prerequisite-of = ["finding-on-main", "waiver"]
 
 [[concepts]]
 id = "finding-on-main"
@@ -1373,6 +1496,9 @@ term = "branch protection"
 definition = "GitHub's branch protection can require that every required status check pass before collaborators can merge changes into the protected branch"
 section = "gate-the-pull-request"
 
+[concepts.relations]
+prerequisite-of = ["data-governance/gate"]
+
 [[concepts]]
 id = "type-promotion"
 term = "type promotion"
@@ -1388,6 +1514,9 @@ context = "data-warehousing"
 definition = "A REST catalog commit can carry `AssertCurrentSchemaId`, which requires the table's current schema ID to match the one the requirement names"
 section = "report-what-a-schema-change-reaches"
 
+[concepts.relations]
+part-of = ["https://rollingedition.com/concepts/data-engineering/commit"]
+
 [[concepts]]
 id = "owner-rule"
 term = "owner rule"
@@ -1398,6 +1527,7 @@ example = "classification-downgrade"
 
 [concepts.relations]
 contrasts-with = ["breaking-change-checker"]
+broader = ["gate"]
 
 [[concepts]]
 id = "deprecation-rule"
@@ -1407,6 +1537,10 @@ definition = "Our second rule makes the deprecation warning a required step: a c
 section = "deprecate-before-removing"
 example = "deprecate-then-remove"
 
+[concepts.relations]
+broader = ["gate"]
+contrasts-with = ["breaking-change-checker"]
+
 [[concepts]]
 id = "odcs-deprecated"
 term = "deprecated"
@@ -1414,6 +1548,9 @@ context = "data-governance"
 definition = "Any element of a contract, a schema object or a property, nested ones included, may set the optional `deprecated` boolean to signal that it is no longer recommended for use"
 section = "deprecate-before-removing"
 example = "deprecate-then-remove"
+
+[concepts.relations]
+prerequisite-of = ["deprecation-rule"]
 
 [[concepts]]
 id = "code-owner"
@@ -1423,6 +1560,10 @@ definition = "GitHub requests code owners' review automatically when a pull requ
 section = "a-folder-and-a-code-owner-per-domain"
 example = "domain-contracts"
 
+[concepts.relations]
+contrasts-with = ["data-governance/owner-rule"]
+computed-from = ["data-governance/metadata"]
+
 [[concepts]]
 id = "odcs-property-id"
 term = "property id"
@@ -1430,6 +1571,9 @@ context = "data-governance"
 definition = "ODCS defines a property's `id` as \"A unique identifier for the element used to create stable, refactor-safe references\""
 section = "a-folder-and-a-code-owner-per-domain"
 example = "domain-contracts"
+
+[concepts.relations]
+computed-from = ["data-warehousing/field-id"]
 
 [[concepts]]
 id = "federated-computational-governance"
@@ -1461,6 +1605,7 @@ example = "global-and-domain-rules"
 
 [concepts.relations]
 contrasts-with = ["global-rule"]
+part-of = ["federated-computational-governance"]
 
 [[concepts]]
 id = "waiver"
@@ -1478,6 +1623,9 @@ context = "data-governance"
 definition = "Google's Tricorder authors define an effective false positive as any report that a user chooses not to act on"
 section = "count-waived-findings"
 
+[concepts.relations]
+prerequisite-of = ["noise"]
+
 [[concepts]]
 id = "not-useful-rate"
 term = "not-useful rate"
@@ -1485,9 +1633,15 @@ context = "data-governance"
 definition = "the not-useful rate: an analyzer's Not useful clicks as a share of its Not useful, Please fix and Apply fix clicks"
 section = "count-waived-findings"
 
+[concepts.relations]
+contrasts-with = ["effective-false-positive"]
+
 [[concepts]]
 id = "noise"
 term = "noise"
 context = "data-governance"
 definition = "measure each check's noise by the findings nobody acts on"
 section = "governance-in-ci"
+
+[concepts.relations]
+measured-from = ["waiver", "finding-on-main"]
